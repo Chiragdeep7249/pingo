@@ -1,0 +1,241 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+@theme {
+  --color-primary: var(--pingo-accent);
+  --color-primary-hover: var(--pingo-accent-hover);
+  --color-secondary: var(--pingo-cyan);
+  --color-bg-main: var(--bg-main);
+  --color-bg-sidebar: var(--bg-sidebar);
+  --color-bg-chat: var(--bg-chat);
+  --color-bg-card: var(--bg-card);
+  --color-text-main: var(--text-main);
+  --color-text-muted: var(--text-muted);
+  --color-border-color: var(--border-color);
+}
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* ── PINGO Light Mode ─────────────────────── */
+    --bg-main:        #f8faff;
+    --bg-app-nav:     #0f1117;
+    --bg-rooms-list:  #ffffff;
+    --bg-chat:        #f1f5fb;
+    --bg-card:        #eef2f9;
+    --text-main:      #0d1117;
+    --text-muted:     #64748b;
+    --text-nav:       #94a3b8;
+    --border-color:   #e2e8f0;
+    --pingo-accent:   #3b82f6;
+    --pingo-accent-hover: #2563eb;
+    --pingo-cyan:     #06b6d4;
+    --pingo-glow:     rgba(59,130,246,0.25);
+    --glass-bg:       rgba(255,255,255,0.75);
+    --glass-border:   rgba(255,255,255,0.6);
+    --message-other:  #ffffff;
+    --message-own:    #3b82f6;
+    --nav-glow:       rgba(59,130,246,0.15);
+  }
+
+  .dark {
+    /* ── PINGO Dark Mode (primary experience) ─── */
+    --bg-main:        #080b12;
+    --bg-app-nav:     #05070d;
+    --bg-rooms-list:  #0c1018;
+    --bg-chat:        #0e1320;
+    --bg-card:        #141c2b;
+    --text-main:      #e8edf5;
+    --text-muted:     #8892a4;
+    --text-nav:       #5a6578;
+    --border-color:   #1e2a3d;
+    --pingo-accent:   #3b82f6;
+    --pingo-accent-hover: #60a5fa;
+    --pingo-cyan:     #22d3ee;
+    --pingo-glow:     rgba(59,130,246,0.3);
+    --glass-bg:       rgba(12,16,24,0.8);
+    --glass-border:   rgba(59,130,246,0.12);
+    --message-other:  #141c2b;
+    --message-own:    #1d4ed8;
+    --nav-glow:       rgba(59,130,246,0.08);
+  }
+}
+
+/* ── Base Typography ──────────────────────── */
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--bg-main);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ── Custom Scrollbar ─────────────────────── */
+::-webkit-scrollbar { width: 4px; height: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+
+/* ── Glassmorphism ────────────────────────── */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+/* ── Glow Effects ─────────────────────────── */
+.pingo-glow {
+  box-shadow: 0 0 20px var(--pingo-glow), 0 0 40px rgba(59,130,246,0.1);
+}
+
+.pingo-glow-sm {
+  box-shadow: 0 0 10px var(--pingo-glow);
+}
+
+.pingo-text-glow {
+  text-shadow: 0 0 20px rgba(59,130,246,0.5);
+}
+
+/* ── Gradient Utilities ───────────────────── */
+.pingo-gradient {
+  background: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+}
+
+.pingo-gradient-text {
+  background: linear-gradient(135deg, #3b82f6 0%, #22d3ee 60%, #a78bfa 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.pingo-bg-glow {
+  background: radial-gradient(ellipse at center, rgba(59,130,246,0.12) 0%, transparent 70%);
+}
+
+/* ── Animated Gradient Background ────────── */
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.pingo-animated-gradient {
+  background: linear-gradient(-45deg, #080b12, #0e1a2e, #081424, #050c1a);
+  background-size: 400% 400%;
+  animation: gradient-shift 12s ease infinite;
+}
+
+/* ── Floating Orb Animation ───────────────── */
+@keyframes float-orb {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  33% { transform: translateY(-18px) scale(1.03); }
+  66% { transform: translateY(8px) scale(0.97); }
+}
+
+.orb-float { animation: float-orb 8s ease-in-out infinite; }
+.orb-float-delay { animation: float-orb 10s ease-in-out infinite 3s; }
+
+/* ── Pulse Glow for Online Indicator ─────── */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(34,197,94,0.6); }
+  50% { box-shadow: 0 0 0 6px rgba(34,197,94,0); }
+}
+.online-pulse { animation: pulse-glow 2s ease-in-out infinite; }
+
+/* ── Button Transitions ───────────────────── */
+button, input, textarea {
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+input:focus, textarea:focus { outline: none; }
+
+/* ── Custom Shadow ────────────────────────── */
+.custom-shadow {
+  box-shadow: 0 4px 16px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+}
+.dark .custom-shadow {
+  box-shadow: 0 4px 24px rgba(0,0,0,0.5), 0 1px 8px rgba(0,0,0,0.3);
+}
+
+/* ── Premium Card Hover ───────────────────── */
+.hover-lift {
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.hover-lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(59,130,246,0.15);
+}
+
+/* ── Custom scrollbar for chat ────────────── */
+.custom-scrollbar { scrollbar-width: thin; scrollbar-color: var(--border-color) transparent; }
+
+/* ── Typing dots animation ────────────────── */
+@keyframes typing-bounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+  30% { transform: translateY(-6px); opacity: 1; }
+}
+.typing-dot:nth-child(1) { animation: typing-bounce 1.2s ease-in-out infinite; }
+.typing-dot:nth-child(2) { animation: typing-bounce 1.2s ease-in-out infinite 0.15s; }
+.typing-dot:nth-child(3) { animation: typing-bounce 1.2s ease-in-out infinite 0.3s; }
+
+/* ── Shimmer skeleton ─────────────────────── */
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-card) 25%, var(--border-color) 50%, var(--bg-card) 75%);
+  background-size: 200% 100%;
+  animation: shimmer 1.5s ease-in-out infinite;
+  border-radius: 8px;
+}
+
+/* ── Focus ring ───────────────────────────── */
+.pingo-focus:focus-within {
+  box-shadow: 0 0 0 3px rgba(59,130,246,0.2), 0 0 0 1px rgba(59,130,246,0.5);
+}
+
+/* ── Noise texture overlay ────────────────── */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  opacity: 0.4;
+}
+
+/* ── Message bubble tail ──────────────────── */
+.bubble-own {
+  border-radius: 20px 20px 4px 20px;
+}
+.bubble-other {
+  border-radius: 20px 20px 20px 4px;
+}
+
+/* ── Active nav item glow ─────────────────── */
+.nav-active-glow {
+  box-shadow: inset 0 0 20px rgba(59,130,246,0.15), 0 0 1px rgba(59,130,246,0.4);
+}
+
+/* ── Page transition wrapper ──────────────── */
+.page-enter { opacity: 0; transform: translateY(8px); }
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
