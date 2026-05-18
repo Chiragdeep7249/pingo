@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API_URL = "https://snap-talk-3-bl2l.onrender.com/api";
+const API_URL = "https://pingo-vf3r.onrender.com/api";
 
 const axiosInstance = axios.create({
   baseURL: API_URL,
